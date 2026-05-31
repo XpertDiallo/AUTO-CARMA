@@ -1,0 +1,427 @@
+{
+  "course": {
+    "id": "module-iii-assurance-automobile",
+    "appName": "Assurance Automobile en zone CIMA",
+    "title": "L'assurance automobile",
+    "module": "Module III",
+    "discipline": "Assurance",
+    "trainingProvider": {
+      "shortName": "CARMA",
+      "fullName": "Centre Africain de Recherche en Risque Management et Assurances"
+    },
+    "source": {
+      "textSource": "Partager 5 MODULE III  ASSURANCE AUTOMOBILE.doc",
+      "orderManifest": "atlas_lesson_order_manifest.json",
+      "visualTemplate": "Modele slide lecon.png",
+      "note": "Le DOC contient la matiere pedagogique et impose l'ordre des lecons. Les anciens fonds de slides PDF/DOCX ne sont plus utilises ; le rendu repose sur le modele dynamique vert/orange et sur des blocs structures."
+    },
+    "displayMode": {
+      "orientation": "landscape",
+      "slideRatio": "16:9",
+      "strategy": "dynamic_slide_template_filled_from_structured_content",
+      "legacySlideImagesRemoved": true,
+      "templateSource": "Modele slide lecon.png"
+    },
+    "audioReading": {
+      "enabled": true,
+      "requiredOnEachSlide": true,
+      "sourceOfTruth": "Partager 5 MODULE III  ASSURANCE AUTOMOBILE.doc",
+      "language": "fr-FR",
+      "offlineAvailability": true,
+      "userDownloadAllowed": false,
+      "recommendedMode": "pre_generated_audio_files_with_tts_fallback"
+    }
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "title": "L'obligation d'assurance automobile",
+      "objective": "L'assurance responsabilite civile automobile est obligatoire. Le chapitre decrit cette obligation et precise les personnes et les vehicules qui y sont soumis.",
+      "plan": [
+        "La garantie obligatoire",
+        "La legislation",
+        "Les personnes assujetties a l'obligation d'assurance",
+        "Les vehicules assujettis a l'obligation d'assurance",
+        "Les documents justificatifs",
+        "Les sanctions penales au non-respect de l'obligation d'assurance"
+      ],
+      "sections": [
+        {
+          "id": "ch1-garantie-obligatoire",
+          "title": "La garantie obligatoire",
+          "keyPoints": [
+            "La souscription d'un contrat d'assurance responsabilite civile automobile est obligatoire.",
+            "Le but de la loi est de proteger les victimes d'accidents de la circulation.",
+            "L'obligation concerne les dommages corporels et materiels causes a autrui."
+          ]
+        },
+        {
+          "id": "ch1-personnes",
+          "title": "Les personnes assujetties",
+          "keyPoints": [
+            "L'assurance incombe au gardien du vehicule, c'est-a-dire a celui qui en a l'usage et le controle.",
+            "Sont concernes le proprietaire du vehicule ou l'utilisateur exclusif lorsque le proprietaire n'en a plus la garde."
+          ]
+        },
+        {
+          "id": "ch1-vehicules",
+          "title": "Les vehicules assujettis",
+          "keyPoints": [
+            "Sont soumis a l'assurance les vehicules terrestres a moteur capables de se deplacer par leurs propres moyens.",
+            "Les remorques et semi-remorques sont egalement visees.",
+            "Les chemins de fer et tramways ne sont pas concernes."
+          ]
+        },
+        {
+          "id": "ch1-documents",
+          "title": "Les documents justificatifs",
+          "keyPoints": [
+            "Le conducteur doit pouvoir justifier qu'il a satisfait a l'obligation d'assurance.",
+            "Documents cites : attestation d'assurance, carte verte, carte orange ou inter-arabe, assurance frontiere."
+          ]
+        },
+        {
+          "id": "ch1-sanctions",
+          "title": "Les sanctions penales",
+          "keyPoints": [
+            "Le defaut d'assurance expose a des amendes et a des peines complementaires.",
+            "La non-presentation de justificatifs constitue une infraction."
+          ]
+        }
+      ],
+      "visualRangeHint": "PDF pages 1-9"
+    },
+    {
+      "number": 2,
+      "title": "La souscription du contrat d'assurance automobile",
+      "objective": "Etudier les differentes etapes de formation d'un contrat d'assurance automobile.",
+      "plan": [
+        "La declaration du risque",
+        "La conclusion du contrat d'assurance",
+        "L'entree en vigueur du contrat d'assurance",
+        "Les caracteristiques du contrat d'assurance",
+        "La preuve du contrat d'assurance"
+      ],
+      "sections": [
+        {
+          "id": "ch2-types-contrats",
+          "title": "Les types de contrats",
+          "keyPoints": [
+            "Il existe des contrats de particuliers et des contrats flottes.",
+            "Les contrats de particuliers reposent sur les caracteristiques des vehicules et conducteurs.",
+            "Les contrats flottes couvrent plusieurs vehicules par une meme police."
+          ]
+        },
+        {
+          "id": "ch2-declaration-risque",
+          "title": "La declaration du risque",
+          "keyPoints": [
+            "Le contrat est etabli sur la base des indications fournies par le preneur d'assurance.",
+            "La declaration prend souvent la forme d'un questionnaire ou d'une proposition d'assurance.",
+            "Les renseignements portent notamment sur l'identite, le vehicule, l'usage et les garanties demandees."
+          ]
+        },
+        {
+          "id": "ch2-declaration-inexacte",
+          "title": "La declaration inexacte du risque",
+          "keyPoints": [
+            "Une declaration inexacte peut intervenir a la souscription ou en cours d'execution du contrat.",
+            "Les sanctions dependent de la preuve ou non de la mauvaise foi de l'assure.",
+            "Les sanctions peuvent inclure revision, regle proportionnelle, resiliation ou nullite."
+          ]
+        },
+        {
+          "id": "ch2-conclusion",
+          "title": "La conclusion du contrat",
+          "keyPoints": [
+            "Le contrat est conclu des l'echange des consentements entre assureur et assure.",
+            "La preuve peut resulter de lettres, telecopies, proposition signee, projet accepte ou paiement de la prime."
+          ]
+        },
+        {
+          "id": "ch2-preuve",
+          "title": "La preuve du contrat",
+          "keyPoints": [
+            "Seules la police ou la note de couverture constatent l'engagement reciproque.",
+            "La police comporte conditions generales et conditions particulieres."
+          ]
+        }
+      ],
+      "visualRangeHint": "PDF pages 10-21"
+    },
+    {
+      "number": 3,
+      "title": "La vie du contrat",
+      "objective": "Presenter la vie du contrat d'assurance automobile et les obligations des parties.",
+      "plan": [
+        "Le contenu du contrat",
+        "Les modifications du contrat",
+        "Les obligations des parties",
+        "Le paiement de la prime",
+        "Le non-paiement de la prime",
+        "La resiliation du contrat"
+      ],
+      "sections": [
+        {
+          "id": "ch3-contenu",
+          "title": "Le contenu du contrat",
+          "keyPoints": [
+            "Le contrat comporte au minimum des conditions generales et des conditions particulieres.",
+            "Des conventions speciales et annexes peuvent s'ajouter.",
+            "Les conditions particulieres prevalent sur les conditions generales."
+          ]
+        },
+        {
+          "id": "ch3-modifications",
+          "title": "Les modifications du contrat",
+          "keyPoints": [
+            "Toute modification resulte d'un echange des consentements.",
+            "Toute modification du contrat se fait par avenant.",
+            "L'avenant fait partie integrante du contrat."
+          ]
+        },
+        {
+          "id": "ch3-obligations",
+          "title": "Les obligations des parties",
+          "keyPoints": [
+            "L'assure doit declarer le risque, payer la prime, declarer les modifications du risque et declarer les sinistres.",
+            "L'assureur doit notamment rappeler l'expiration du contrat et regler les sinistres selon les conditions prevues."
+          ]
+        },
+        {
+          "id": "ch3-prime",
+          "title": "Le paiement de la prime",
+          "keyPoints": [
+            "Le paiement de la prime est une obligation essentielle de l'assure.",
+            "La prime est generalement annuelle et payable d'avance.",
+            "Elle peut etre payee par cheque, especes, virement ou mandat."
+          ]
+        },
+        {
+          "id": "ch3-non-paiement",
+          "title": "Le non-paiement de la prime",
+          "keyPoints": [
+            "Le non-paiement entraine une procedure de mise en recouvrement.",
+            "Le contrat peut etre suspendu puis resilie apres mise en demeure.",
+            "Le paiement apres resiliation ne remet pas le contrat en vigueur."
+          ]
+        }
+      ],
+      "visualRangeHint": "PDF pages 22-33"
+    },
+    {
+      "number": 4,
+      "title": "La garantie responsabilite civile obligatoire",
+      "objective": "Preciser les notions fondamentales et l'etendue de la garantie responsabilite civile obligatoire.",
+      "plan": [
+        "Les dispositions generales",
+        "L'etendue de la garantie responsabilite civile obligatoire"
+      ],
+      "sections": [
+        {
+          "id": "ch4-notions",
+          "title": "Les notions fondamentales",
+          "keyPoints": [
+            "L'assure peut etre le souscripteur, le proprietaire ou toute personne ayant la garde ou la conduite du vehicule.",
+            "Le tiers est en principe toute personne non partie au contrat.",
+            "Le vehicule terrestre a moteur est un engin circulant sur le sol et mu par une force quelconque."
+          ]
+        },
+        {
+          "id": "ch4-etendue",
+          "title": "L'etendue de la garantie",
+          "keyPoints": [
+            "La garantie couvre les dommages corporels et materiels causes a autrui.",
+            "Deux conditions principales : un conducteur identifie et des dommages aux tiers.",
+            "Certains risques sont exclus : marchandises transportees, biens de l'assure, dommages volontaires, competitions, conducteur sans permis, dommages corporels du conducteur."
+          ]
+        }
+      ],
+      "visualRangeHint": "PDF pages 34-41"
+    },
+    {
+      "number": 5,
+      "title": "Les garanties facultatives dommages",
+      "objective": "Etudier les garanties facultatives couvrant les dommages subis par le vehicule assure.",
+      "plan": [
+        "Les dispositions communes a toutes les garanties facultatives dommages",
+        "Les garanties facultatives dommages aux vehicules"
+      ],
+      "sections": [
+        {
+          "id": "ch5-dispositions-communes",
+          "title": "Les dispositions communes",
+          "keyPoints": [
+            "Ces garanties sont souscrites en complement de la responsabilite civile obligatoire.",
+            "Elles couvrent un vehicule determine mentionne aux conditions particulieres.",
+            "Elles reposent notamment sur la liberte contractuelle, la prescription, le principe indemnitaire, les valeurs assurees, les franchises et les exclusions."
+          ]
+        },
+        {
+          "id": "ch5-tous-accidents",
+          "title": "La garantie tous accidents",
+          "keyPoints": [
+            "Elle couvre les dommages subis par le vehicule, accessoires et pieces de rechange livres par le constructeur.",
+            "Elle intervient en cas de collision ou renversement, independamment de la responsabilite de l'assure."
+          ]
+        },
+        {
+          "id": "ch5-dommages-collision",
+          "title": "La garantie dommages collision",
+          "keyPoints": [
+            "Elle suppose une collision avec un tiers clairement identifie.",
+            "Le choc doit etre materialise par une trace visible."
+          ]
+        },
+        {
+          "id": "ch5-incendie-vol-bris",
+          "title": "Incendie, vol et bris de glaces",
+          "keyPoints": [
+            "La garantie incendie couvre incendie, combustion spontanee, foudre et explosion.",
+            "La garantie vol couvre disparition ou deterioration du vehicule apres vol ou tentative de vol.",
+            "La garantie bris de glaces couvre pare-brise, glaces laterales et lunette arriere."
+          ]
+        }
+      ],
+      "visualRangeHint": "PDF pages 41-52"
+    },
+    {
+      "number": 6,
+      "title": "Les autres garanties facultatives",
+      "objective": "Presenter les garanties complementaires autres que la responsabilite civile et les dommages au vehicule.",
+      "plan": [
+        "La garantie protection juridique",
+        "La garantie assistance",
+        "La garantie individuelle accidents du conducteur",
+        "La garantie assurance des biens transportes",
+        "La garantie des vehicules professionnels"
+      ],
+      "sections": [
+        {
+          "id": "ch6-protection-juridique",
+          "title": "La protection juridique",
+          "keyPoints": [
+            "Elle permet a l'assure de beneficier d'une assistance en cas de differends ou litiges.",
+            "Elle comprend la defense de l'assure et le recours de l'assure."
+          ]
+        },
+        {
+          "id": "ch6-assistance",
+          "title": "La garantie assistance",
+          "keyPoints": [
+            "Elle concerne les passagers et le vehicule.",
+            "Elle peut comprendre rapatriement sanitaire, frais medicaux, rapatriement du corps, depannage, remorquage ou vehicule de remplacement."
+          ]
+        },
+        {
+          "id": "ch6-individuelle",
+          "title": "La garantie individuelle accidents du conducteur",
+          "keyPoints": [
+            "Elle couvre les dommages corporels du conducteur lorsqu'il n'est pas considere comme tiers.",
+            "Elle peut prevoir capital deces, prestations d'incapacite temporaire et remboursement de frais medicaux."
+          ]
+        },
+        {
+          "id": "ch6-biens-vehicules-pro",
+          "title": "Biens transportes et vehicules professionnels",
+          "keyPoints": [
+            "Les biens transportes relevent souvent de l'assurance transport ou d'une extension specifique.",
+            "Les engins de chantier peuvent etre traites comme vehicules terrestres a moteur ou outils de travail.",
+            "Les flottes couvrent plusieurs vehicules d'entreprise par une meme police."
+          ]
+        }
+      ],
+      "visualRangeHint": "PDF pages 53-61"
+    },
+    {
+      "number": 7,
+      "title": "La tarification",
+      "objective": "Examiner les principaux criteres de tarification de l'assurance automobile.",
+      "plan": [
+        "La tarification de la garantie responsabilite civile pour les mono-vehicules",
+        "La tarification des garanties facultatives pour les mono-vehicules",
+        "La tarification pour les flottes automobiles",
+        "Le calcul de la prime"
+      ],
+      "sections": [
+        {
+          "id": "ch7-rc-mono",
+          "title": "Responsabilite civile mono-vehicules",
+          "keyPoints": [
+            "La tarification depend de criteres lies au vehicule, au conducteur et a la zone geographique.",
+            "Criteres vehicule : categorie, usage, puissance, energie, nombre de places, valeur.",
+            "Criteres conducteur : age, anciennete du permis, antecedents, statut socioprofessionnel."
+          ]
+        },
+        {
+          "id": "ch7-bonus-malus",
+          "title": "Le bonus-malus",
+          "keyPoints": [
+            "Le bonus-malus vise a favoriser la prevention des accidents.",
+            "Il module la prime selon l'experience sinistre de l'assure."
+          ]
+        },
+        {
+          "id": "ch7-garanties-facultatives",
+          "title": "Garanties facultatives mono-vehicules",
+          "keyPoints": [
+            "Les criteres dependent des valeurs assurees, de l'usage du vehicule et des franchises.",
+            "La franchise peut etre exprimee en montant ou en pourcentage du sinistre."
+          ]
+        },
+        {
+          "id": "ch7-flottes",
+          "title": "La tarification des flottes",
+          "keyPoints": [
+            "Elle tient compte de la nature de l'entreprise, du parc assure et de la sinistralite des annees precedentes.",
+            "Des reductions peuvent etre accordees selon le nombre de vehicules assures."
+          ]
+        },
+        {
+          "id": "ch7-calcul-prime",
+          "title": "Le calcul de la prime",
+          "keyPoints": [
+            "La prime totale se compose de la prime nette, des frais accessoires et des taxes.",
+            "La prime nette correspond a la prime pure plus les chargements.",
+            "La prime pure correspond au cout du risque : taux de prime multiplie par capitaux."
+          ]
+        }
+      ],
+      "visualRangeHint": "PDF pages 62-77"
+    }
+  ],
+  "annexes": [
+    {
+      "title": "Code CIMA",
+      "items": [
+        "Article 200 : personnes assujetties, personnes assurees et vehicules concernes",
+        "Article 202 : vehicules terrestres a moteur, remorques et semi-remorques",
+        "Article 203 : chemins de fer et tramways",
+        "Articles 213 a 220 : documents justificatifs et certificat d'assurance",
+        "Articles 6, 7, 8, 12, 13, 16, 18, 21, 22 : formation, preuve, obligations, prime et resiliation",
+        "Articles 204 a 208 et 211 : etendue et exclusions de la garantie obligatoire",
+        "Article 212 : criteres tarifaires"
+      ]
+    },
+    {
+      "title": "Documents transfrontaliers",
+      "items": [
+        "Carte verte",
+        "Carte orange ou inter-arabe",
+        "Carte brune CEDEAO",
+        "Carte jaune COMESA",
+        "Assurance frontiere"
+      ]
+    }
+  ],
+  "interactionTypes": [
+    "next_slide",
+    "previous_slide",
+    "chapter_menu",
+    "hotspot_reveal",
+    "multiple_choice",
+    "true_false",
+    "summary",
+    "score"
+  ]
+}

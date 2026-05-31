@@ -1,0 +1,222 @@
+{
+  "slideConfiguration": {
+    "purpose": "Configure each lesson slide precisely according to its specific pedagogical content and visible buttons, using the new dynamic green/orange lesson template.",
+    "sourceOfTruth": [
+      "Partager 5 MODULE III ASSURANCE AUTOMOBILE.doc",
+      "atlas_lesson_order_manifest.json",
+      "Modele slide lecon.png supplied by the user"
+    ],
+    "renderingStrategy": "dynamic_template_filled_from_structured_content",
+    "legacySlideImages": {
+      "useOldAtlasSlideScreenshots": false,
+      "useTemplateImageAsReferenceOnly": true,
+      "required": "No old slide screenshot should be used as the slide content background."
+    },
+    "strictLessonOrder": {
+      "manifest": "atlas_lesson_order_manifest.json",
+      "rule": "Slides must be generated and displayed in the exact chapter and lesson order declared from the Word document.",
+      "productionCheck": "Before release, each slide must be audited against the Word document page by page so that tables, diagrams, frames, formulas and legal references are reproduced on the corresponding dynamic slide."
+    },
+    "globalLessonControls": {
+      "top": [
+        {
+          "key": "chapterBadge",
+          "type": "label",
+          "required": true,
+          "example": "Chapitre 4"
+        },
+        {
+          "key": "pageBadge",
+          "type": "label",
+          "required": true,
+          "example": "10"
+        }
+      ],
+      "bottom": [
+        {
+          "key": "exit",
+          "label": "X",
+          "action": "close_lesson"
+        },
+        {
+          "key": "help",
+          "label": "?",
+          "action": "open_help"
+        },
+        {
+          "key": "audio",
+          "label": "Audio",
+          "action": "play_slide_audio",
+          "requiredOnEachSlide": true
+        },
+        {
+          "key": "plan",
+          "label": "Plan",
+          "action": "open_lesson_plan"
+        },
+        {
+          "key": "sectionSelect",
+          "type": "select",
+          "action": "go_to_selected_section"
+        },
+        {
+          "key": "previousSection",
+          "label": "<<",
+          "action": "previous_section"
+        },
+        {
+          "key": "previousSlide",
+          "label": "<",
+          "action": "previous_slide"
+        },
+        {
+          "key": "nextSlide",
+          "label": ">",
+          "action": "next_slide"
+        },
+        {
+          "key": "nextSection",
+          "label": ">>",
+          "action": "next_section"
+        }
+      ]
+    },
+    "slideModel": {
+      "id": "string",
+      "chapterId": "string",
+      "chapterNumber": "number",
+      "pageNumber": "number",
+      "template": "modele_slide_lecon",
+      "lessonTitle": "string",
+      "chapterBadge": "string",
+      "pageBadge": "string",
+      "mainTitle": "string",
+      "subTitle": "string",
+      "sectionBarTitle": "string",
+      "bodyBlocks": [
+        {
+          "type": "paragraph | strong_paragraph | bullet_list | table | diagram | flowchart | timeline | formula | callout | legal_reference | summary",
+          "text": "string",
+          "items": [
+            "string"
+          ],
+          "columns": [
+            "string"
+          ],
+          "rows": [
+            [
+              "string"
+            ]
+          ],
+          "steps": [
+            "string"
+          ],
+          "lines": [
+            {
+              "label": "string",
+              "value": "string"
+            }
+          ],
+          "nodes": [
+            "string"
+          ]
+        }
+      ],
+      "visibleButtons": [
+        {
+          "key": "string",
+          "label": "string",
+          "action": "string",
+          "placement": "string"
+        }
+      ],
+      "audio": {
+        "text": "string",
+        "asset": "string",
+        "language": "fr-FR"
+      },
+      "navigation": {
+        "currentSectionLabel": "string",
+        "previousSlideId": "string",
+        "nextSlideId": "string",
+        "returnTargetSlideId": "string"
+      }
+    },
+    "blockRenderers": {
+      "paragraph": "Renders normal body text.",
+      "strong_paragraph": "Renders bold body text.",
+      "bullet_list": "Renders list content from the Word document.",
+      "table": "Reproduces Word tables with columns, rows and optional caption.",
+      "diagram": "Reproduces simple structured graphics with labelled nodes.",
+      "flowchart": "Reproduces procedural graphics as ordered connected steps.",
+      "timeline": "Reproduces chronological sequences as ordered connected steps.",
+      "formula": "Reproduces pricing and calculation formulas line by line.",
+      "callout": "Reproduces framed notes and emphasis boxes.",
+      "legal_reference": "Reproduces legal/CIMA references in a framed note.",
+      "summary": "Reproduces chapter summaries."
+    },
+    "exampleFromUserAttachment": {
+      "id": "ch04-slide-010-dommages-tiers",
+      "chapterId": "ch04",
+      "chapterNumber": 4,
+      "pageNumber": 10,
+      "template": "modele_slide_lecon",
+      "lessonTitle": "La garantie responsabilite civile obligatoire",
+      "chapterBadge": "Chapitre 4",
+      "pageBadge": "10",
+      "mainTitle": "2. Etendue de la garantie responsabilite civile obligatoire",
+      "subTitle": "2.1 La garantie de base",
+      "sectionBarTitle": "Des dommages aux tiers",
+      "bodyBlocks": [
+        {
+          "type": "strong_paragraph",
+          "text": "La garantie de responsabilite civile ne couvre que les dommages causes aux tiers. Ne sont jamais couverts, en responsabilite civile, les dommages causes a soi-meme."
+        },
+        {
+          "type": "callout",
+          "label": "Dommages aux tiers",
+          "text": "Les dommages causes aux tiers peuvent etre materiels ou corporels."
+        }
+      ],
+      "visibleButtons": [
+        {
+          "key": "return",
+          "label": "RETOUR",
+          "action": "go_to_previous_context",
+          "placement": "content_area_center_bottom"
+        },
+        {
+          "key": "audio",
+          "label": "Audio",
+          "action": "play_slide_audio",
+          "placement": "bottom_toolbar"
+        },
+        {
+          "key": "sectionSelect",
+          "label": "Etendue de la garantie responsabilite civile obligatoire",
+          "action": "go_to_selected_section",
+          "placement": "bottom_toolbar"
+        }
+      ],
+      "audio": {
+        "text": "La garantie de responsabilite civile ne couvre que les dommages causes aux tiers. Ne sont jamais couverts, en responsabilite civile, les dommages causes a soi-meme. Les dommages causes aux tiers peuvent etre materiels ou corporels.",
+        "asset": "assets/audio/module_iii/ch04/slide_010.ogg",
+        "language": "fr-FR"
+      },
+      "navigation": {
+        "currentSectionLabel": "Etendue de la garantie responsabilite civile obligatoire",
+        "previousSlideId": "ch04-slide-009-conducteur-identifie",
+        "nextSlideId": "ch04-slide-011-montant-garanties",
+        "returnTargetSlideId": "ch04-slide-008-garantie-base-menu"
+      }
+    },
+    "rules": [
+      "Each slide must have its own metadata; do not reuse one generic label for all pages.",
+      "The audio text must match the validated DOC content corresponding to the visible slide.",
+      "A visible RETOUR button must be configured only on slides where the source slide contains that button.",
+      "Navigation arrows must remain available in the lesson toolbar.",
+      "Section dropdown text must reflect the current slide section.",
+      "All coordinates for overlays and hotspots must be stored as ratios from 0 to 1."
+    ]
+  }
+}

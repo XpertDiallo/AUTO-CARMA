@@ -1,0 +1,50 @@
+{
+  "audioReading": {
+    "enabled": true,
+    "scope": "every_lesson_slide",
+    "buttonRequiredOnEachSlide": true,
+    "sourceOfTruth": "Partager 5 MODULE III  ASSURANCE AUTOMOBILE.doc",
+    "purpose": "Allow the learner to listen to the exact pedagogical content displayed on each slide.",
+    "offlineAvailability": true,
+    "userDownloadAllowed": false,
+    "recommendedImplementation": {
+      "primaryOption": "pre_generated_audio_files",
+      "format": "ogg_or_m4a",
+      "storage": "bundled_in_apk_or_encrypted_private_app_storage",
+      "reason": "Guarantees offline playback, stable voice quality, and exact reading of the validated course text.",
+      "fallbackOption": "android_text_to_speech",
+      "fallbackCondition": "Use only if pre-generated audio is not yet available for a slide."
+    },
+    "slideAudioModel": {
+      "slideId": "string",
+      "audioTextRef": "string",
+      "audioAsset": "string",
+      "durationSeconds": "number",
+      "language": "fr-FR",
+      "voice": "neutral_professional",
+      "syncWithSlideText": true
+    },
+    "playerControls": [
+      "play",
+      "pause",
+      "resume",
+      "restart",
+      "progress",
+      "speed_0_75",
+      "speed_1_0",
+      "speed_1_25"
+    ],
+    "uiRules": [
+      "The audio button must be visible on each slide.",
+      "The button must not cover the original pedagogical text.",
+      "The visual style must remain consistent with the Atlas blue navigation bar.",
+      "If no audio is available for a slide, the button is disabled and the app displays: Audio indisponible pour cette page."
+    ],
+    "backendRules": [
+      "Audio scripts are managed as validated content.",
+      "Audio files are versioned with the slide and course version.",
+      "Audio files are not exposed through public direct download links.",
+      "If updated from backend, audio is stored in encrypted private app storage."
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "app": {
+    "name": "Assurance Automobile en zone CIMA",
+    "trainingProvider": {
+      "shortName": "CARMA",
+      "fullName": "Centre Africain de Recherche en Risque Management et Assurances"
+    }
+  },
+  "authentication": {
+    "startupScreen": "auth",
+    "registrationIsFree": true,
+    "requiredRegistrationFields": [
+      {
+        "key": "lastName",
+        "label": "Nom",
+        "required": true
+      },
+      {
+        "key": "firstNames",
+        "label": "Prenoms",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "required": true,
+        "unique": true,
+        "validation": "email"
+      },
+      {
+        "key": "password",
+        "label": "Mot de passe",
+        "required": true,
+        "validation": "min_8_characters",
+        "storage": "password_hash_only"
+      }
+    ],
+    "emailValidation": {
+      "requiredBeforeCourseAccess": true,
+      "tokenTtlMinutes": 60,
+      "flow": [
+        "User submits registration form",
+        "Backend creates inactive user account",
+        "Backend sends validation email with one-time token link or code",
+        "User validates email",
+        "Backend activates account",
+        "Mobile app unlocks course access"
+      ]
+    },
+    "login": {
+      "requiredLoginFields": [
+        "email",
+        "password"
+      ],
+      "allowedOnlyIfEmailVerified": true,
+      "blockedMessage": "Veuillez valider votre email pour acceder aux cours."
+    },
+    "logout": {
+      "buttonPlacement": "dashboard_header",
+      "label": "Se deconnecter",
+      "action": "close_current_session_and_open_login_screen",
+      "clears": [
+        "auth_session",
+        "current_user_context",
+        "in_memory_course_state"
+      ],
+      "preserves": [
+        "verified_account",
+        "offline_course_assets",
+        "local_progress_cache"
+      ]
+    }
+  },
+  "contentAccess": {
+    "offlineCourseConsultation": true,
+    "userDownloadAllowed": false,
+    "implementation": "Course slides and metadata are bundled inside the APK or stored in encrypted private app storage. The app provides offline viewing but no export, download, share, print, or direct file access.",
+    "protectedActionsRequireInternet": [
+      "chapter_quiz",
+      "final_quiz",
+      "certificate_request",
+      "certificate_payment",
+      "certificate_email_delivery"
+    ],
+    "offlineAllowedActions": [
+      "open_verified_session_if_cached",
+      "view_course_slides",
+      "resume_last_local_slide",
+      "read_annexes"
+    ],
+    "offlineBlockedMessage": "Une connexion internet est obligatoire pour faire les quiz ou demander le certificat."
+  },
+  "scoring": {
+    "certificatePassScore": 80,
+    "totalScoreScale": 100,
+    "chapterQuizzesWeight": 40,
+    "finalQuizWeight": 60,
+    "formula": "finalScore = averageChapterQuizScore * 0.40 + finalQuizScore * 0.60",
+    "rules": [
+      "Each chapter quiz is scored on 100.",
+      "The chapter quiz component is the average score of all chapter quizzes.",
+      "The final quiz is scored on 100.",
+      "The certificate becomes eligible only if finalScore is greater than or equal to 80."
+    ]
+  },
+  "certificate": {
+    "issuer": {
+      "shortName": "CARMA",
+      "fullName": "Centre Africain de Recherche en Risque Management et Assurances"
+    },
+    "digitalCertificateFee": {
+      "amount": 30000,
+      "currency": "XOF",
+      "label": "30000 FCFA"
+    },
+    "freePreviewAllowed": true,
+    "emailDelivery": {
+      "required": true,
+      "recipient": "verified user email",
+      "format": "PDF",
+      "sendOnlyAfterSuccessfulPayment": true
+    },
+    "eligibility": [
+      "User email is verified",
+      "All required chapter quizzes are completed",
+      "Final quiz is completed",
+      "Weighted final score is at least 80/100",
+      "Certificate fee has been paid successfully"
+    ],
+    "certificateFields": [
+      "Application name",
+      "Issuing organization",
+      "Nom",
+      "Prenoms",
+      "Email",
+      "Course title",
+      "Final weighted score",
+      "Issue date",
+      "Certificate number",
+      "Verification QR code"
+    ]
+  },
+  "payment": {
+    "purpose": "digital_certificate_delivery",
+    "amount": 30000,
+    "currency": "XOF",
+    "provider": "to_be_selected",
+    "mobileAppFlow": [
+      "User reaches certificate eligibility",
+      "App displays payment screen for 30000 FCFA",
+      "User starts payment",
+      "Payment provider processes transaction",
+      "Backend receives provider webhook",
+      "Backend marks payment as successful",
+      "Backend generates certificate PDF",
+      "Backend emails certificate to verified user email"
+    ],
+    "backendVerificationRequired": true,
+    "doNotTrustMobilePaymentStatusAlone": true
+  }
+}

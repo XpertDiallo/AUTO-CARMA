@@ -1,0 +1,181 @@
+{
+  "source": {
+    "document": "Partager 5 MODULE III ASSURANCE AUTOMOBILE.doc",
+    "rule": "The mobile app slides must strictly follow the lesson order established in this document.",
+    "legacyScreenshots": "Not used as slide backgrounds anymore. They can only help validate order and interaction intent.",
+    "contentAuditRequired": true,
+    "auditNote": "The legacy .doc extraction is imperfect. Before production, each generated slide must be checked against the Word document page by page, including tables, diagrams, frames and formulas."
+  },
+  "blockTypes": [
+    "heading",
+    "subheading",
+    "paragraph",
+    "strong_paragraph",
+    "bullet_list",
+    "table",
+    "diagram",
+    "flowchart",
+    "timeline",
+    "formula",
+    "callout",
+    "legal_reference",
+    "quiz_prompt",
+    "summary",
+    "button_group"
+  ],
+  "chapters": [
+    {
+      "chapterNumber": 1,
+      "title": "L'obligation d'assurance automobile",
+      "orderedLessons": [
+        { "order": 1, "id": "ch01-objectifs", "title": "Objectifs", "blockHints": ["heading", "paragraph", "bullet_list"] },
+        { "order": 2, "id": "ch01-introduction", "title": "Introduction", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 3, "id": "ch01-1-1-garantie-obligatoire", "title": "1.1 La garantie obligatoire", "blockHints": ["paragraph", "legal_reference"] },
+        { "order": 4, "id": "ch01-1-2-legislation", "title": "1.2 La legislation", "blockHints": ["paragraph", "legal_reference", "callout"] },
+        { "order": 5, "id": "ch01-1-3-personnes-assujetties", "title": "1.3 Les personnes assujetties a l'obligation d'assurance", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 6, "id": "ch01-1-4-vehicules-assujettis", "title": "1.4 Les vehicules assujettis a l'obligation d'assurance", "blockHints": ["paragraph", "bullet_list", "legal_reference"] },
+        { "order": 7, "id": "ch01-1-4-1-vehicules-vises", "title": "1.4.1 Les vehicules vises par l'assurance", "blockHints": ["paragraph", "bullet_list", "callout"] },
+        { "order": 8, "id": "ch01-1-5-documents-justificatifs", "title": "1.5 Les documents justificatifs", "blockHints": ["paragraph", "table", "callout"] },
+        { "order": 9, "id": "ch01-1-6-sanctions", "title": "1.6 Les sanctions penales au non-respect de l'obligation d'assurance", "blockHints": ["paragraph", "callout"] },
+        { "order": 10, "id": "ch01-resume", "title": "Resume", "blockHints": ["summary", "bullet_list"] }
+      ]
+    },
+    {
+      "chapterNumber": 2,
+      "title": "La souscription du contrat d'assurance automobile",
+      "orderedLessons": [
+        { "order": 1, "id": "ch02-objectifs", "title": "Objectifs", "blockHints": ["heading", "paragraph", "bullet_list"] },
+        { "order": 2, "id": "ch02-introduction", "title": "Introduction", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 3, "id": "ch02-2-1-declaration-risque", "title": "2.1 La declaration du risque", "blockHints": ["paragraph"] },
+        { "order": 4, "id": "ch02-2-1-1-proposition-assurance", "title": "2.1.1 La proposition d'assurance", "blockHints": ["paragraph", "bullet_list", "callout"] },
+        { "order": 5, "id": "ch02-2-1-2-declaration-inexacte", "title": "2.1.2 La declaration inexacte du risque", "blockHints": ["paragraph", "button_group"] },
+        { "order": 6, "id": "ch02-2-1-3-sanctions-declaration-inexacte", "title": "2.1.3 Les sanctions a une declaration inexacte du risque", "blockHints": ["paragraph", "callout"] },
+        { "order": 7, "id": "ch02-2-1-4-types-sanctions", "title": "2.1.4 Les types de sanctions", "blockHints": ["table", "flowchart"] },
+        { "order": 8, "id": "ch02-2-2-conclusion-contrat", "title": "2.2 La conclusion du contrat", "blockHints": ["paragraph"] },
+        { "order": 9, "id": "ch02-consentements", "title": "Les differents types de consentements", "blockHints": ["table", "diagram"] },
+        { "order": 10, "id": "ch02-2-3-entree-vigueur", "title": "2.3 L'entree en vigueur du contrat", "blockHints": ["paragraph", "legal_reference"] },
+        { "order": 11, "id": "ch02-2-4-caracteristiques", "title": "2.4 Les caracteristiques du contrat d'assurance", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 12, "id": "ch02-2-5-preuve", "title": "2.5 La preuve du contrat d'assurance", "blockHints": ["paragraph", "table", "legal_reference"] },
+        { "order": 13, "id": "ch02-resume", "title": "Resume", "blockHints": ["summary", "bullet_list"] }
+      ]
+    },
+    {
+      "chapterNumber": 3,
+      "title": "La vie du contrat",
+      "orderedLessons": [
+        { "order": 1, "id": "ch03-objectifs", "title": "Objectifs", "blockHints": ["heading", "paragraph", "bullet_list"] },
+        { "order": 2, "id": "ch03-introduction", "title": "Introduction", "blockHints": ["paragraph"] },
+        { "order": 3, "id": "ch03-3-1-contenu", "title": "3.1 Le contenu du contrat", "blockHints": ["paragraph"] },
+        { "order": 4, "id": "ch03-3-1-1-conditions-generales", "title": "3.1.1 Les conditions generales", "blockHints": ["paragraph", "bullet_list", "callout"] },
+        { "order": 5, "id": "ch03-3-1-2-conditions-particulieres", "title": "3.1.2 Les conditions particulieres", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 6, "id": "ch03-3-1-3-conventions-annexes", "title": "3.1.3 Les conventions speciales et les annexes", "blockHints": ["paragraph"] },
+        { "order": 7, "id": "ch03-3-2-modifications", "title": "3.2 Les modifications du contrat", "blockHints": ["paragraph", "flowchart"] },
+        { "order": 8, "id": "ch03-3-3-obligations", "title": "3.3 Les obligations des parties", "blockHints": ["paragraph", "table"] },
+        { "order": 9, "id": "ch03-3-4-paiement-prime", "title": "3.4 Le paiement de la prime", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 10, "id": "ch03-3-4-1-caracteristiques-prime", "title": "3.4.1 Les caracteristiques de la prime", "blockHints": ["paragraph", "callout"] },
+        { "order": 11, "id": "ch03-3-4-2-qui-paye", "title": "3.4.2 Qui doit payer la prime ?", "blockHints": ["paragraph"] },
+        { "order": 12, "id": "ch03-3-4-3-a-qui-payer", "title": "3.4.3 A qui payer la prime ?", "blockHints": ["paragraph"] },
+        { "order": 13, "id": "ch03-3-4-4-modes-paiement", "title": "3.4.4 Les modes de paiement de la prime", "blockHints": ["bullet_list"] },
+        { "order": 14, "id": "ch03-3-5-non-paiement", "title": "3.5 Le non-paiement de la prime", "blockHints": ["paragraph", "flowchart"] },
+        { "order": 15, "id": "ch03-3-5-1-mise-en-demeure", "title": "3.5.1 La mise en demeure", "blockHints": ["paragraph", "legal_reference"] },
+        { "order": 16, "id": "ch03-3-5-2-suspension", "title": "3.5.2 La suspension du contrat", "blockHints": ["paragraph", "timeline"] },
+        { "order": 17, "id": "ch03-3-5-3-resiliation-non-paiement", "title": "3.5.3 La resiliation pour non-paiement", "blockHints": ["paragraph"] },
+        { "order": 18, "id": "ch03-3-6-resiliation", "title": "3.6 La resiliation du contrat", "blockHints": ["paragraph", "table"] },
+        { "order": 19, "id": "ch03-resume", "title": "Resume", "blockHints": ["summary", "bullet_list"] }
+      ]
+    },
+    {
+      "chapterNumber": 4,
+      "title": "La garantie responsabilite civile obligatoire",
+      "orderedLessons": [
+        { "order": 1, "id": "ch04-objectifs", "title": "Objectifs", "blockHints": ["heading", "paragraph", "bullet_list"] },
+        { "order": 2, "id": "ch04-introduction", "title": "Introduction", "blockHints": ["paragraph"] },
+        { "order": 3, "id": "ch04-4-1-dispositions-generales", "title": "4.1 Les dispositions generales", "blockHints": ["paragraph"] },
+        { "order": 4, "id": "ch04-4-1-1-notion-assure", "title": "4.1.1 La notion d'assure", "blockHints": ["paragraph"] },
+        { "order": 5, "id": "ch04-4-1-2-notion-tiers", "title": "4.1.2 La notion de tiers", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 6, "id": "ch04-4-1-3-notion-vtm", "title": "4.1.3 La notion de vehicule terrestre a moteur", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 7, "id": "ch04-4-1-4-notion-circulation", "title": "4.1.4 La notion de circulation", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 8, "id": "ch04-4-2-etendue-garantie", "title": "4.2 Etendue de la garantie responsabilite civile obligatoire", "blockHints": ["paragraph", "button_group"] },
+        { "order": 9, "id": "ch04-4-2-1-garantie-base", "title": "4.2.1 La garantie de base", "blockHints": ["paragraph", "button_group"] },
+        { "order": 10, "id": "ch04-conducteur-identifie", "title": "Un conducteur identifie", "blockHints": ["paragraph", "callout"] },
+        { "order": 11, "id": "ch04-dommages-tiers", "title": "Des dommages aux tiers", "blockHints": ["paragraph", "callout"] },
+        { "order": 12, "id": "ch04-4-2-2-montant-garanties", "title": "4.2.2 Le montant des garanties", "blockHints": ["paragraph", "table"] },
+        { "order": 13, "id": "ch04-exclusions", "title": "Les exclusions de la garantie responsabilite civile", "blockHints": ["bullet_list", "legal_reference"] },
+        { "order": 14, "id": "ch04-decheance", "title": "La decheance", "blockHints": ["paragraph", "callout"] },
+        { "order": 15, "id": "ch04-resume", "title": "Resume", "blockHints": ["summary", "bullet_list"] }
+      ]
+    },
+    {
+      "chapterNumber": 5,
+      "title": "Les garanties facultatives dommages",
+      "orderedLessons": [
+        { "order": 1, "id": "ch05-objectifs", "title": "Objectifs", "blockHints": ["heading", "paragraph", "bullet_list"] },
+        { "order": 2, "id": "ch05-introduction", "title": "Introduction", "blockHints": ["paragraph"] },
+        { "order": 3, "id": "ch05-5-1-dispositions-communes", "title": "5.1 Les dispositions communes a toutes les garanties facultatives dommages", "blockHints": ["paragraph", "button_group"] },
+        { "order": 4, "id": "ch05-liberte-contractuelle", "title": "La liberte contractuelle", "blockHints": ["paragraph"] },
+        { "order": 5, "id": "ch05-vehicule-assure", "title": "Le vehicule assure", "blockHints": ["paragraph"] },
+        { "order": 6, "id": "ch05-prescription", "title": "La prescription", "blockHints": ["paragraph"] },
+        { "order": 7, "id": "ch05-principe-indemnitaire", "title": "Le principe indemnitaire", "blockHints": ["paragraph", "callout"] },
+        { "order": 8, "id": "ch05-valeurs-assurees", "title": "Les valeurs assurees", "blockHints": ["table", "bullet_list"] },
+        { "order": 9, "id": "ch05-franchises", "title": "Les franchises", "blockHints": ["paragraph", "callout"] },
+        { "order": 10, "id": "ch05-exclusions", "title": "Les exclusions", "blockHints": ["bullet_list"] },
+        { "order": 11, "id": "ch05-5-2-garanties-vehicules", "title": "5.2 Les garanties facultatives dommages aux vehicules", "blockHints": ["paragraph"] },
+        { "order": 12, "id": "ch05-5-2-1-tous-accidents", "title": "5.2.1 La garantie tous accidents", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 13, "id": "ch05-5-2-2-dommages-collision", "title": "5.2.2 La garantie dommages collision", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 14, "id": "ch05-5-2-3-incendie-explosion", "title": "5.2.3 La garantie incendie, explosion", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 15, "id": "ch05-5-2-4-vol", "title": "5.2.4 La garantie vol", "blockHints": ["paragraph", "quiz_prompt"] },
+        { "order": 16, "id": "ch05-5-2-5-bris-glaces", "title": "5.2.5 La garantie bris de glaces", "blockHints": ["paragraph"] },
+        { "order": 17, "id": "ch05-resume", "title": "Resume", "blockHints": ["summary", "bullet_list"] }
+      ]
+    },
+    {
+      "chapterNumber": 6,
+      "title": "Les autres garanties facultatives",
+      "orderedLessons": [
+        { "order": 1, "id": "ch06-objectifs", "title": "Objectifs", "blockHints": ["heading", "paragraph", "bullet_list"] },
+        { "order": 2, "id": "ch06-introduction", "title": "Introduction", "blockHints": ["paragraph"] },
+        { "order": 3, "id": "ch06-6-1-protection-juridique", "title": "6.1 La protection juridique", "blockHints": ["paragraph"] },
+        { "order": 4, "id": "ch06-6-1-1-defense", "title": "6.1.1 La defense de l'assure", "blockHints": ["paragraph"] },
+        { "order": 5, "id": "ch06-6-1-2-recours", "title": "6.1.2 Le recours de l'assure", "blockHints": ["paragraph"] },
+        { "order": 6, "id": "ch06-6-2-assistance", "title": "6.2 La garantie assistance", "blockHints": ["paragraph", "table"] },
+        { "order": 7, "id": "ch06-assistance-passagers", "title": "L'assistance aux passagers", "blockHints": ["bullet_list"] },
+        { "order": 8, "id": "ch06-assistance-vehicule", "title": "L'assistance au vehicule", "blockHints": ["bullet_list", "callout"] },
+        { "order": 9, "id": "ch06-6-3-individuelle-conducteur", "title": "6.3 La garantie individuelle accidents du conducteur", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 10, "id": "ch06-6-4-biens-transportes", "title": "6.4 La garantie assurance des biens transportes", "blockHints": ["paragraph"] },
+        { "order": 11, "id": "ch06-6-4-1-biens-dangereux", "title": "6.4.1 Les dommages causes par certains biens", "blockHints": ["paragraph", "callout"] },
+        { "order": 12, "id": "ch06-6-4-2-biens-transportes", "title": "6.4.2 Les dommages subis par les biens transportes", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 13, "id": "ch06-6-5-vehicules-professionnels", "title": "6.5 La garantie aux vehicules professionnels", "blockHints": ["paragraph"] },
+        { "order": 14, "id": "ch06-flottes", "title": "Les flottes de vehicules", "blockHints": ["paragraph", "callout"] },
+        { "order": 15, "id": "ch06-engins-chantier", "title": "Les engins de chantier", "blockHints": ["paragraph", "table"] },
+        { "order": 16, "id": "ch06-resume", "title": "Resume", "blockHints": ["summary", "bullet_list"] }
+      ]
+    },
+    {
+      "chapterNumber": 7,
+      "title": "La tarification",
+      "orderedLessons": [
+        { "order": 1, "id": "ch07-objectifs", "title": "Objectifs", "blockHints": ["heading", "paragraph", "bullet_list"] },
+        { "order": 2, "id": "ch07-introduction", "title": "Introduction", "blockHints": ["paragraph"] },
+        { "order": 3, "id": "ch07-7-1-rc-mono", "title": "7.1 La tarification de la garantie responsabilite civile pour les mono-vehicules", "blockHints": ["paragraph"] },
+        { "order": 4, "id": "ch07-7-1-1-criteres-vehicule", "title": "7.1.1 Les criteres propres au vehicule", "blockHints": ["paragraph"] },
+        { "order": 5, "id": "ch07-7-1-1-1-categories", "title": "7.1.1.1 Les categories de vehicules", "blockHints": ["bullet_list", "table"] },
+        { "order": 6, "id": "ch07-7-1-1-2-usage", "title": "7.1.1.2 L'usage du vehicule", "blockHints": ["paragraph", "bullet_list"] },
+        { "order": 7, "id": "ch07-7-1-1-3-autres-caracteristiques", "title": "7.1.1.3 Les autres caracteristiques du vehicule", "blockHints": ["bullet_list"] },
+        { "order": 8, "id": "ch07-7-1-2-criteres-conducteur", "title": "7.1.2 Les criteres propres au conducteur du vehicule", "blockHints": ["bullet_list"] },
+        { "order": 9, "id": "ch07-7-1-3-zone-geographique", "title": "7.1.3 La zone geographique", "blockHints": ["paragraph"] },
+        { "order": 10, "id": "ch07-7-1-4-bonus-malus", "title": "7.1.4 Le bonus-malus", "blockHints": ["paragraph", "callout"] },
+        { "order": 11, "id": "ch07-7-2-garanties-facultatives", "title": "7.2 La tarification des garanties facultatives pour les mono-vehicules", "blockHints": ["paragraph"] },
+        { "order": 12, "id": "ch07-7-2-1-valeurs-assurees", "title": "7.2.1 Les valeurs assurees", "blockHints": ["paragraph", "table"] },
+        { "order": 13, "id": "ch07-franchise", "title": "La franchise", "blockHints": ["paragraph", "callout"] },
+        { "order": 14, "id": "ch07-7-3-flottes", "title": "7.3 La tarification des flottes automobiles", "blockHints": ["paragraph", "table"] },
+        { "order": 15, "id": "ch07-7-4-calcul-prime", "title": "7.4 Le calcul de la prime", "blockHints": ["paragraph", "formula"] },
+        { "order": 16, "id": "ch07-prime-totale", "title": "La prime totale", "blockHints": ["formula", "paragraph"] },
+        { "order": 17, "id": "ch07-prime-nette", "title": "La prime nette", "blockHints": ["formula", "paragraph"] },
+        { "order": 18, "id": "ch07-prime-pure", "title": "La prime pure", "blockHints": ["formula", "paragraph"] },
+        { "order": 19, "id": "ch07-taux-prime", "title": "Le taux de prime", "blockHints": ["formula", "paragraph"] },
+        { "order": 20, "id": "ch07-assiette-prime", "title": "L'assiette de prime", "blockHints": ["paragraph"] },
+        { "order": 21, "id": "ch07-resume", "title": "Resume", "blockHints": ["summary", "bullet_list"] }
+      ]
+    }
+  ]
+}

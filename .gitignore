@@ -1,0 +1,7 @@
+preview-server.*
+*.log
+*.pid
+
+.DS_Store
+Thumbs.db
+

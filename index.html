@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assurance Automobile en zone CIMA</title>
+  <style>
+    :root {
+      --blue-900: #07315f;
+      --blue-700: #075aa6;
+      --blue-500: #0794d8;
+      --cyan: #16b7d7;
+      --gold: #f5ad2f;
+      --green: #27a45f;
+      --red: #c43d3d;
+      --ink: #172338;
+      --muted: #667085;
+      --line: #d7e2ee;
+      --paper: #f7fbff;
+      --white: #ffffff;
+      --shadow: 0 18px 48px rgba(13, 41, 72, .17);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #e9f2f8;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(233, 242, 248, .86)),
+        linear-gradient(90deg, #dcecf7, #eef6fb 42%, #e5f5f8);
+    }
+
+    .phone {
+      width: min(1180px, 100%);
+      height: min(720px, calc(100vh - 36px));
+      min-height: 620px;
+      background: var(--paper);
+      border: 1px solid #b9cfdf;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: 58px 1fr;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--blue-900), var(--blue-700) 46%, var(--cyan));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      line-height: 1.1;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #d9f7ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 6px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, .13);
+      color: var(--white);
+    }
+
+    .view {
+      display: none;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .auth-layout {
+      height: 100%;
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      background: var(--white);
+    }
+
+    .auth-panel {
+      padding: 34px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf8fc 100%);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .auth-mark {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(145deg, var(--gold), #ffcf76);
+      color: var(--blue-900);
+      font-weight: 800;
+      font-size: 22px;
+      box-shadow: 0 10px 26px rgba(245, 173, 47, .32);
+    }
+
+    .auth-title h2,
+    .screen-title h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .auth-title p,
+    .screen-title p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 680px;
+    }
+
+    .auth-form-wrap {
+      padding: 34px;
+      display: grid;
+      align-content: center;
+      gap: 18px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      max-width: 420px;
+    }
+
+    .tab-btn {
+      height: 40px;
+      border-radius: 6px;
+      background: #e7f0f7;
+      color: var(--blue-900);
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: var(--blue-700);
+      color: var(--white);
+    }
+
+    .form {
+      max-width: 460px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 13px;
+      color: #2c3c50;
+    }
+
+    .field input {
+      width: 100%;
+      height: 44px;
+      border: 1px solid #b9ccdc;
+      border-radius: 6px;
+      padding: 0 12px;
+      color: var(--ink);
+      background: #fbfdff;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(7, 148, 216, .15);
+    }
+
+    .primary,
+    .secondary,
+    .danger,
+    .icon-btn {
+      min-height: 40px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 14px;
+      font-weight: 700;
+    }
+
+    .primary {
+      background: linear-gradient(180deg, #0b78c8, #075aa6);
+      color: var(--white);
+    }
+
+    .secondary {
+      background: #edf4fa;
+      color: var(--blue-900);
+      border: 1px solid #c2d5e4;
+    }
+
+    .danger {
+      background: #feecec;
+      color: var(--red);
+      border: 1px solid #efb4b4;
+    }
+
+    .icon-btn {
+      min-width: 42px;
+      padding: 0 10px;
+      background: #e9f4fb;
+      color: var(--blue-900);
+      border: 1px solid #b8d1e4;
+    }
+
+    .icon-btn.red {
+      background: #d71920;
+      color: #fff;
+      border-color: #a90e13;
+    }
+
+    .icon-btn.blue {
+      background: #083f9a;
+      color: #fff;
+      border-color: #063f86;
+    }
+
+    .icon-btn.menu {
+      background: #f7fbff;
+      color: #d97706;
+    }
+
+    .notice {
+      max-width: 560px;
+      border-left: 4px solid var(--gold);
+      background: #fff8ea;
+      padding: 12px 14px;
+      color: #6b4b10;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+
+    .dashboard {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 0;
+      padding: 22px;
+      gap: 16px;
+      overflow: auto;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      min-width: 0;
+      box-shadow: 0 8px 22px rgba(15, 52, 86, .06);
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .chapter-row {
+      display: grid;
+      grid-template-columns: 42px 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 58px;
+      padding: 10px;
+      border: 1px solid #d8e4ef;
+      border-radius: 6px;
+      background: #fbfdff;
+    }
+
+    .chapter-index {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: #e4f2fa;
+      color: var(--blue-900);
+      font-weight: 800;
+    }
+
+    .chapter-row h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .chapter-row p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .score-box {
+      display: grid;
+      gap: 10px;
+    }
+
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e6edf4;
+      font-size: 14px;
+    }
+
+    .metric strong {
+      color: var(--blue-900);
+    }
+
+    .switch-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #eef7fb;
+      border: 1px solid #c9dfec;
+    }
+
+    .switch-line label {
+      font-weight: 700;
+      color: var(--blue-900);
+    }
+
+    .switch-line input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+    }
+
+    .lesson {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 1fr 64px;
+      min-height: 0;
+      background: #dfeaf3;
+    }
+
+    .slide-stage {
+      min-height: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 18px 18px 12px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #f4fbff 0 8%, #ffffff 8% 9%, #e5f1f8 9% 100%);
+    }
+
+    .slide-card {
+      position: relative;
+      width: min(100%, 1040px);
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      background: #fff;
+      border: 1px solid #bde6d2;
+      border-radius: 4px;
+      box-shadow: 0 10px 28px rgba(34, 76, 110, .18);
+      overflow: hidden;
+    }
+
+    .dynamic-slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 69%, rgba(255,255,255,.96) 0 18%, rgba(255,255,255,.2) 18.3% 19%, transparent 19.3%),
+        linear-gradient(100deg, rgba(255,255,255,.98) 0 56%, rgba(216,245,226,.54) 75%, rgba(69,188,112,.82) 100%);
+    }
+
+    .dynamic-slide::before {
+      content: "";
+      position: absolute;
+      right: -5%;
+      top: -6%;
+      width: 26%;
+      height: 120%;
+      border-radius: 55% 0 0 55%;
+      background: linear-gradient(90deg, rgba(245,255,250,.15), rgba(40,171,92,.72));
+      box-shadow: inset 12px 0 22px rgba(255,255,255,.35);
+    }
+
+    .dynamic-slide::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 66px;
+      background: linear-gradient(90deg, rgba(190,232,255,.86), rgba(100,183,228,.82), rgba(206,238,255,.86));
+      border-top: 1px solid rgba(18,96,150,.32);
+    }
+
+    .orange-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 42px;
+      height: 86px;
+      background: linear-gradient(180deg, #f6a300, #f59b00);
+      z-index: 1;
+    }
+
+    .orange-top {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 52%;
+      height: 12px;
+      background: linear-gradient(90deg, #f3a000, #f5ad2f);
+      z-index: 1;
+    }
+
+    .lesson-title-line {
+      position: absolute;
+      left: 74px;
+      right: 240px;
+      top: 64px;
+      height: 1px;
+      background: #23894e;
+      z-index: 2;
+    }
+
+    .lesson-title-text {
+      position: absolute;
+      left: 80px;
+      top: 40px;
+      max-width: 560px;
+      color: #4f6575;
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 500;
+      z-index: 3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chapter-badge {
+      position: absolute;
+      right: 88px;
+      top: 26px;
+      min-width: 150px;
+      height: 54px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #46bc72, #168447);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
+      z-index: 3;
+    }
+
+    .page-ring {
+      position: absolute;
+      right: 24px;
+      top: 38px;
+      width: 44px;
+      height: 58px;
+      border-radius: 50%;
+      border: 7px solid #f7b02d;
+      color: #19945a;
+      background: rgba(255,255,255,.82);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      z-index: 3;
+    }
+
+    .main-heading {
+      position: absolute;
+      left: 110px;
+      right: 190px;
+      top: 84px;
+      color: #f39a10;
+      text-align: center;
+      font-size: clamp(18px, 2.25vw, 28px);
+      font-weight: 500;
+      z-index: 3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub-heading {
+      position: absolute;
+      right: 178px;
+      top: 116px;
+      color: #063d8a;
+      font-size: clamp(13px, 1.35vw, 18px);
+      z-index: 3;
+    }
+
+    .section-band {
+      position: absolute;
+      left: 0;
+      right: 76px;
+      top: 136px;
+      height: 58px;
+      background: linear-gradient(90deg, #27ac63 0, #52bf7f 22%, rgba(255,255,255,.96) 100%);
+      border-bottom: 1px solid #23894e;
+      display: flex;
+      align-items: center;
+      padding-left: 118px;
+      color: #fff;
+      font-size: clamp(18px, 2vw, 28px);
+      font-weight: 500;
+      z-index: 2;
+    }
+
+    .slide-content {
+      position: absolute;
+      left: 130px;
+      right: 118px;
+      top: 222px;
+      bottom: 86px;
+      z-index: 4;
+      color: #061426;
+      font-size: clamp(15px, 1.35vw, 20px);
+      line-height: 1.42;
+      overflow: auto;
+      padding-right: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(30, 126, 78, .45) transparent;
+    }
+
+    .slide-content p {
+      margin: 0 0 14px;
+    }
+
+    .slide-content p.strong {
+      font-weight: 800;
+    }
+
+    .slide-content ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    .slide-content li {
+      margin: 7px 0;
+    }
+
+    .slide-blocks {
+      display: grid;
+      gap: 10px;
+    }
+
+    .content-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, .9);
+      font-size: clamp(12px, 1.05vw, 16px);
+      box-shadow: 0 1px 0 rgba(13, 104, 57, .2);
+    }
+
+    .content-table caption {
+      caption-side: top;
+      text-align: left;
+      color: #0b6c3d;
+      font-weight: 800;
+      padding: 0 0 5px;
+    }
+
+    .content-table th,
+    .content-table td {
+      border: 1px solid #8fcaaa;
+      padding: 7px 9px;
+      vertical-align: top;
+    }
+
+    .content-table th {
+      background: #daf1e4;
+      color: #063d28;
+      font-weight: 800;
+    }
+
+    .callout-box,
+    .formula-box,
+    .diagram-box {
+      border: 1px solid #8fcaaa;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: inset 4px 0 0 #1e9b58;
+      padding: 10px 12px;
+      font-size: clamp(13px, 1.1vw, 17px);
+    }
+
+    .callout-box strong,
+    .diagram-box strong {
+      color: #0a6d3e;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .formula-box {
+      display: grid;
+      gap: 6px;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .formula-line {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .formula-line strong {
+      min-width: 112px;
+      color: #0a6d3e;
+    }
+
+    .flow-steps {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      position: relative;
+      flex: 1 1 130px;
+      min-height: 44px;
+      border: 1px solid #8fcaaa;
+      background: rgba(255, 255, 255, .92);
+      padding: 8px 10px;
+      color: #08351f;
+      font-size: clamp(12px, 1vw, 15px);
+      font-weight: 700;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      right: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f39a10;
+      font-size: 18px;
+      font-weight: 900;
+      z-index: 2;
+    }
+
+    .diagram-box {
+      display: grid;
+      gap: 8px;
+    }
+
+    .diagram-nodes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .diagram-node {
+      border: 1px solid #b6dac5;
+      background: #f8fffb;
+      padding: 7px 9px;
+      font-weight: 700;
+      color: #123b28;
+    }
+
+    .audio-panel {
+      position: absolute;
+      right: 12px;
+      top: 60px;
+      z-index: 5;
+      width: min(380px, calc(100% - 24px));
+      background: #fff;
+      border: 1px solid #d6e3ee;
+      border-radius: 8px;
+      box-shadow: 0 14px 36px rgba(20, 48, 76, .22);
+      padding: 12px;
+      display: none;
+      gap: 10px;
+    }
+
+    .audio-panel.open {
+      display: grid;
+    }
+
+    .audio-panel p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #32465a;
+    }
+
+    .audio-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-nav {
+      background: linear-gradient(90deg, #034aa4, #049fdb);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      color: var(--white);
+    }
+
+    .slide-select {
+      min-width: 0;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .95);
+      color: var(--blue-900);
+      padding: 0 12px;
+      font-weight: 700;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-icon {
+      width: 44px;
+      height: 40px;
+      border-radius: 6px;
+      background: #e8f7ff;
+      color: var(--blue-900);
+      border: 1px solid rgba(255, 255, 255, .65);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .nav-icon.green {
+      background: #d8f5e5;
+      color: #116c38;
+    }
+
+    .nav-icon.red {
+      background: #d71920;
+      color: #fff;
+      border-color: #a90e13;
+    }
+
+    .nav-icon.blue {
+      background: #083f9a;
+      color: #fff;
+    }
+
+    .nav-icon.menu {
+      background: #f7fbff;
+      color: #d97706;
+    }
+
+    #audioToggle {
+      display: grid;
+      place-items: center;
+    }
+
+    .audio-rect-icon {
+      position: relative;
+      width: 26px;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ffffff, #cfe8ff);
+      border: 2px solid #ffffff;
+      box-shadow: inset 0 -2px 0 rgba(11, 69, 135, .25);
+    }
+
+    .audio-rect-icon::before,
+    .audio-rect-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      border-radius: 3px;
+      background: #ffffff;
+    }
+
+    .audio-rect-icon::before {
+      right: -7px;
+      height: 10px;
+    }
+
+    .audio-rect-icon::after {
+      right: -12px;
+      height: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .quiz-layout {
+      height: 100%;
+      padding: 24px;
+      display: grid;
+      align-content: start;
+      gap: 16px;
+      overflow: auto;
+      background: #f4f9fd;
+    }
+
+    .question {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .question h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice {
+      min-height: 38px;
+      border: 1px solid #c8d8e6;
+      border-radius: 6px;
+      background: #f8fbfe;
+      text-align: left;
+      padding: 8px 10px;
+      color: var(--ink);
+    }
+
+    .choice.selected {
+      border-color: var(--blue-500);
+      background: #e7f6fd;
+      font-weight: 700;
+    }
+
+    .certificate-preview {
+      padding: 18px;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fffefa, #ffffff);
+      display: grid;
+      gap: 10px;
+    }
+
+    .certificate-preview h3 {
+      margin: 0;
+      color: var(--blue-900);
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .certificate-preview p {
+      margin: 0;
+      text-align: center;
+      color: #3a4b5d;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .phone {
+        height: auto;
+        min-height: calc(100vh - 24px);
+      }
+
+      .auth-layout,
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .chapter-row {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .chapter-row .primary,
+      .chapter-row .secondary {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="phone" aria-label="Aperçu application Assurance Automobile en zone CIMA">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Assurance Automobile en zone CIMA</h1>
+          <p>Formation et certificat délivrés par le CARMA</p>
+        </div>
+        <div class="status-strip">
+          <span class="pill" id="connectionBadge">● En ligne</span>
+          <span class="pill" id="userBadge">Session démo</span>
+        </div>
+      </header>
+
+      <section class="view active" id="authView">
+        <div class="auth-layout">
+          <div class="auth-panel">
+            <div class="auth-mark">CA</div>
+            <div class="auth-title">
+              <h2>Accès à la formation</h2>
+              <p>Inscription gratuite, validation par email, consultation hors ligne des cours et évaluations en ligne.</p>
+            </div>
+            <div class="notice">Les champs demandés à l'inscription sont : Nom, Prenoms, Email, Mot de passe.</div>
+          </div>
+          <div class="auth-form-wrap">
+            <div class="tabs" role="tablist" aria-label="Authentification">
+              <button class="tab-btn active" id="showRegister" type="button">Inscription</button>
+              <button class="tab-btn" id="showLogin" type="button">Connexion</button>
+            </div>
+
+            <form class="form" id="registerForm">
+              <div class="field">
+                <label for="lastName">Nom</label>
+                <input id="lastName" autocomplete="family-name" required>
+              </div>
+              <div class="field">
+                <label for="firstNames">Prenoms</label>
+                <input id="firstNames" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="password">Mot de passe</label>
+                <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+              </div>
+              <button class="primary" type="submit">✉ Créer le compte gratuit</button>
+            </form>
+
+            <form class="form hidden" id="loginForm">
+              <div class="field">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="loginPassword">Mot de passe</label>
+                <input id="loginPassword" type="password" autocomplete="current-password" required>
+              </div>
+              <button class="primary" type="submit">→ Se connecter</button>
+              <p class="notice">La connexion est autorisée seulement après validation de l'email.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="pendingView">
+        <div class="quiz-layout">
+          <div class="screen-title">
+            <h2>Validation de l'email</h2>
+            <p>Un message de validation est envoyé à l'adresse indiquée afin de débloquer le compte.</p>
+          </div>
+          <div class="panel">
+            <p id="pendingEmailLine"></p>
+            <div class="notice">Aperçu : le bouton ci-dessous simule le clic sur le lien reçu par email.</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <button class="primary" id="validateEmailBtn">✓ Valider l'email</button>
+              <button class="secondary" id="backAuthBtn">← Retour</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="dashboardView">
+        <div class="dashboard">
+          <div class="dashboard-header">
+            <div class="screen-title">
+              <h2>Tableau de bord</h2>
+              <p>Le cours reste consultable hors ligne. Les quiz, le quiz final et la demande de certificat exigent une connexion internet.</p>
+            </div>
+            <button class="danger" id="logoutBtn" type="button">Se déconnecter</button>
+          </div>
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="chapter-list" id="chapterList"></div>
+            </div>
+            <aside class="panel score-box">
+              <div class="switch-line">
+                <label for="onlineToggle">Connexion internet</label>
+                <input id="onlineToggle" type="checkbox" checked>
+              </div>
+              <div class="metric"><span>Statut email</span><strong id="emailStatus">Validé</strong></div>
+              <div class="metric"><span>Moyenne quiz chapitres</span><strong id="chapterAverage">0/100</strong></div>
+              <div class="metric"><span>Quiz final</span><strong id="finalScore">Non fait</strong></div>
+              <div class="metric"><span>Note finale pondérée</span><strong id="weightedScore">0/100</strong></div>
+              <div class="metric"><span>Seuil certificat</span><strong>80/100</strong></div>
+              <button class="primary" id="finalQuizBtn">★ Faire le quiz final</button>
+              <button class="secondary" id="certificateBtn">▣ Demander le certificat</button>
+              <div class="notice" id="dashNotice">Commencez par ouvrir un chapitre ou lancer un quiz.</div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="lessonView">
+        <div class="lesson">
+          <div class="slide-stage">
+            <div class="slide-card">
+              <div class="dynamic-slide" id="dynamicSlide" aria-label="Slide de cours dynamique"></div>
+              <div class="audio-panel" id="audioPanel">
+                <p id="audioText"></p>
+                <div class="audio-actions">
+                  <button class="secondary" id="playAudioBtn">▶ Lecture</button>
+                  <button class="secondary" id="pauseAudioBtn">Ⅱ Pause</button>
+                  <button class="secondary" id="restartAudioBtn">↺ Recommencer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <nav class="lesson-nav" aria-label="Navigation de la leçon">
+            <div class="nav-group">
+              <button class="nav-icon red" id="closeLessonBtn" title="Quitter">×</button>
+              <button class="nav-icon blue" id="helpBtn" title="Aide">?</button>
+              <button class="nav-icon blue" id="audioToggle" title="Audio"><span class="audio-rect-icon" aria-hidden="true"></span><span class="sr-only">Audio</span></button>
+              <button class="nav-icon menu" id="planBtn" title="Plan">☷</button>
+            </div>
+            <select class="slide-select" id="slideSelect" aria-label="Slide courante"></select>
+            <div class="nav-group">
+              <button class="nav-icon green" id="prevSectionBtn">≪</button>
+              <button class="nav-icon green" id="prevSlideBtn">‹</button>
+              <button class="nav-icon green" id="nextSlideBtn">›</button>
+              <button class="nav-icon green" id="nextSectionBtn">≫</button>
+            </div>
+          </nav>
+        </div>
+      </section>
+
+      <section class="view" id="quizView">
+        <div class="quiz-layout">
+          <div class="screen-title">
+            <h2 id="quizTitle">Quiz</h2>
+            <p id="quizSubtitle"></p>
+          </div>
+          <div id="quizQuestions"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="primary" id="submitQuizBtn">✓ Valider le quiz</button>
+            <button class="secondary" id="cancelQuizBtn">← Tableau de bord</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="certificateView">
+        <div class="quiz-layout">
+          <div class="screen-title">
+            <h2>Certificat numérique</h2>
+            <p id="certIntro">Le certificat final est délivré par le CARMA après réussite et paiement.</p>
+          </div>
+          <div class="certificate-preview">
+            <h3>Certificat de fin de formation</h3>
+            <p>Assurance Automobile en zone CIMA</p>
+            <p>Centre Africain de Recherche en Risque Management et Assurances</p>
+            <p id="certName">Apprenant : -</p>
+            <p id="certScore">Note finale : -</p>
+            <p>Frais certificat numérique : 30 000 FCFA</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="primary" id="payCertificateBtn">💳 Payer 30 000 FCFA</button>
+            <button class="secondary" id="sendCertificateBtn" disabled>✉ Envoyer par email</button>
+            <button class="secondary" id="backDashboardBtn">← Tableau de bord</button>
+          </div>
+          <div class="notice" id="certNotice"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const chapters = [
+      {
+        id: "ch1",
+        title: "L'obligation d'assurance automobile",
+        slides: [
+          {
+            title: "Objectifs",
+            mainTitle: "Objectifs",
+            subTitle: "",
+            bandTitle: "L'obligation d'assurance automobile",
+            paragraphs: [
+              { text: "L'assurance responsabilité civile automobile est obligatoire.", strong: true },
+              { text: "Dans ce chapitre nous décrirons cette obligation et préciserons les personnes et les véhicules qui y sont soumis." }
+            ],
+            bullets: [
+              "La garantie obligatoire",
+              "La législation",
+              "Les personnes assujetties à l'obligation d'assurance",
+              "Les véhicules assujettis à l'obligation d'assurance",
+              "Les documents justificatifs",
+              "Les sanctions pénales"
+            ]
+          },
+          {
+            title: "Introduction",
+            mainTitle: "Introduction",
+            subTitle: "",
+            bandTitle: "Deux catégories de garanties",
+            paragraphs: [
+              { text: "L'assurance automobile englobe deux grandes catégories de garanties." }
+            ],
+            bullets: [
+              "La garantie obligatoire qui couvre la responsabilité civile du conducteur.",
+              "Les garanties facultatives qui concernent les dommages au véhicule assuré et d'autres garanties."
+            ]
+          },
+          {
+            title: "Les documents justificatifs",
+            mainTitle: "5. Les documents justificatifs",
+            subTitle: "",
+            bandTitle: "Justifier l'obligation d'assurance",
+            paragraphs: [
+              { text: "Le conducteur d'un véhicule doit être en mesure de justifier aux autorités de police qu'il a bien satisfait à l'obligation d'assurance." }
+            ],
+            bullets: [
+              "L'attestation d'assurance",
+              "La carte verte",
+              "La carte orange ou inter-arabe",
+              "L'attestation d'assurance frontière"
+            ],
+            blocks: [
+              { type: "paragraph", text: "Le conducteur d'un véhicule doit être en mesure de justifier aux autorités de police qu'il a bien satisfait à l'obligation d'assurance." },
+              {
+                type: "table",
+                caption: "Documents justificatifs à présenter",
+                columns: ["Document", "Rôle dans le contrôle"],
+                rows: [
+                  ["Attestation d'assurance", "Preuve principale de souscription"],
+                  ["Carte verte", "Document de circulation internationale selon les cas"],
+                  ["Carte orange ou inter-arabe", "Justificatif régional lorsque le véhicule circule hors du territoire"],
+                  ["Attestation frontière", "Justificatif temporaire pour un véhicule entrant dans la zone"]
+                ]
+              }
+            ],
+            returnButton: true
+          }
+        ]
+      },
+      {
+        id: "ch2",
+        title: "La souscription du contrat d'assurance automobile",
+        slides: [
+          {
+            title: "Objectifs",
+            mainTitle: "Objectifs",
+            subTitle: "",
+            bandTitle: "La souscription du contrat",
+            paragraphs: [
+              { text: "Nous étudierons dans ce chapitre les différentes étapes de la formation d'un contrat d'assurance automobile." }
+            ],
+            bullets: [
+              "La déclaration du risque",
+              "La conclusion du contrat d'assurance",
+              "L'entrée en vigueur du contrat",
+              "Les caractéristiques du contrat",
+              "La preuve du contrat"
+            ]
+          },
+          {
+            title: "Introduction",
+            mainTitle: "Introduction",
+            subTitle: "",
+            bandTitle: "Types de contrats",
+            paragraphs: [
+              { text: "Il existe deux types de contrats d'assurance automobile : les contrats des particuliers et les contrats flottes." },
+              { text: "Les contrats des particuliers sont établis sur la base des caractéristiques des véhicules et des conducteurs." },
+              { text: "Les contrats flottes couvrent plusieurs véhicules par une même police." }
+            ]
+          },
+          {
+            title: "La déclaration du risque",
+            mainTitle: "1. La déclaration du risque",
+            subTitle: "1.2 La déclaration inexacte du risque",
+            bandTitle: "Déclaration du risque",
+            paragraphs: [
+              { text: "L'assuré peut se rendre coupable d'une déclaration inexacte du risque lors de la souscription du contrat ou en cours d'exécution du contrat." }
+            ],
+            bullets: [
+              "Lors de la souscription du contrat",
+              "En cours d'exécution du contrat"
+            ],
+            blocks: [
+              { type: "paragraph", text: "L'assuré peut se rendre coupable d'une déclaration inexacte du risque lors de la souscription du contrat ou en cours d'exécution du contrat." },
+              {
+                type: "table",
+                caption: "Types de sanctions",
+                columns: ["Situation", "Effet pédagogique à retenir"],
+                rows: [
+                  ["Mauvaise foi prouvée", "La sanction peut remettre en cause la validité du contrat."],
+                  ["Mauvaise foi non prouvée", "La sanction est appréciée selon l'incidence de l'inexactitude sur le risque."]
+                ]
+              },
+              { type: "callout", label: "Point clé", text: "La déclaration du risque sert à apprécier correctement le risque et à fixer la prime." }
+            ],
+            returnButton: true
+          }
+        ]
+      },
+      {
+        id: "ch3",
+        title: "La vie du contrat",
+        slides: [
+          {
+            title: "Objectifs",
+            mainTitle: "Objectifs",
+            subTitle: "",
+            bandTitle: "La vie du contrat",
+            paragraphs: [
+              { text: "Ce chapitre sera consacré à la vie du contrat d'assurance automobile et aux obligations des parties." }
+            ],
+            bullets: [
+              "Le contenu du contrat",
+              "Les modifications du contrat",
+              "Les obligations des parties",
+              "Le paiement de la prime",
+              "Le non-paiement de la prime",
+              "La résiliation du contrat"
+            ]
+          },
+          {
+            title: "Le paiement de la prime",
+            mainTitle: "4. Le paiement de la prime",
+            subTitle: "",
+            bandTitle: "Obligation de paiement",
+            paragraphs: [
+              { text: "Le paiement de la prime ou cotisation constitue une obligation de l'assuré.", strong: true },
+              { text: "Ce paiement doit être effectué aux périodes convenues." }
+            ],
+            bullets: [
+              "Prime généralement annuelle",
+              "Prime payable d'avance",
+              "Paiement par chèque, espèces, virement ou mandat"
+            ]
+          },
+          {
+            title: "Le non-paiement de la prime",
+            mainTitle: "5. Le non-paiement de la prime",
+            subTitle: "",
+            bandTitle: "Procédure en cas de non-paiement",
+            blocks: [
+              { type: "paragraph", text: "Le non-paiement de la prime entraîne une procédure progressive prévue par le contrat et la réglementation applicable." },
+              {
+                type: "flowchart",
+                steps: [
+                  "Échéance de paiement",
+                  "Mise en demeure",
+                  "Suspension du contrat",
+                  "Résiliation pour non-paiement"
+                ]
+              },
+              { type: "legal_reference", label: "Attention", text: "Les délais et effets juridiques doivent être vérifiés dans le texte CIMA et repris exactement dans les slides finales." }
+            ],
+            returnButton: true
+          }
+        ]
+      },
+      {
+        id: "ch4",
+        title: "La garantie responsabilité civile obligatoire",
+        slides: [
+          {
+            title: "Objectifs",
+            mainTitle: "Objectifs",
+            subTitle: "",
+            bandTitle: "Responsabilité civile obligatoire",
+            paragraphs: [
+              { text: "Ce chapitre est consacré à l'assurance responsabilité civile obligatoire." },
+              { text: "Nous préciserons certaines notions fondamentales et délimiterons l'étendue de cette garantie obligatoire." }
+            ],
+            bullets: [
+              "Les dispositions générales",
+              "L'étendue de la garantie responsabilité civile obligatoire"
+            ]
+          },
+          {
+            title: "Des dommages aux tiers",
+            sectionLabel: "Etendue de la garantie responsabilité civile obligatoire",
+            mainTitle: "2. Etendue de la garantie responsabilité civile obligatoire",
+            subTitle: "2.1 La garantie de base",
+            bandTitle: "Des dommages aux tiers",
+            paragraphs: [
+              { text: "La garantie de responsabilité civile ne couvre que les dommages causés aux tiers. Ne sont jamais couverts, en responsabilité civile, les dommages causés à soi-même.", strong: true },
+              { text: "Les dommages causés aux tiers peuvent être matériels ou corporels." }
+            ],
+            blocks: [
+              { type: "strong_paragraph", text: "La garantie de responsabilité civile ne couvre que les dommages causés aux tiers. Ne sont jamais couverts, en responsabilité civile, les dommages causés à soi-même." },
+              { type: "callout", label: "Dommages aux tiers", text: "Les dommages causés aux tiers peuvent être matériels ou corporels." }
+            ],
+            returnButton: true
+          }
+        ]
+      },
+      {
+        id: "ch5",
+        title: "Les garanties facultatives dommages",
+        slides: [
+          {
+            title: "Objectifs",
+            mainTitle: "Objectifs",
+            subTitle: "",
+            bandTitle: "Garanties facultatives dommages",
+            paragraphs: [
+              { text: "Ce chapitre est consacré à l'étude des garanties facultatives dommages automobile que peuvent souscrire les assurés." }
+            ],
+            bullets: [
+              "Les dispositions communes",
+              "Les garanties facultatives dommages aux véhicules"
+            ]
+          },
+          {
+            title: "Dispositions communes",
+            mainTitle: "1. Les dispositions communes",
+            subTitle: "",
+            bandTitle: "Garanties facultatives dommages",
+            paragraphs: [
+              { text: "Il s'agit de garanties facultatives que l'assuré peut souscrire en complément de l'assurance responsabilité civile obligatoire." },
+              { text: "Les garanties facultatives couvrent les dommages subis par le véhicule assuré.", strong: true }
+            ],
+            bullets: [
+              "Liberté contractuelle",
+              "Véhicule assuré",
+              "Principe indemnitaire",
+              "Valeurs assurées",
+              "Franchises",
+              "Exclusions"
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch6",
+        title: "Les autres garanties facultatives",
+        slides: [
+          {
+            title: "Objectifs",
+            mainTitle: "Objectifs",
+            subTitle: "",
+            bandTitle: "Autres garanties facultatives",
+            paragraphs: [
+              { text: "En plus des garanties responsabilité civile et facultatives dommages, l'assuré peut également souscrire d'autres garanties." }
+            ],
+            bullets: [
+              "La garantie protection juridique",
+              "La garantie assistance",
+              "La garantie individuelle accidents du conducteur",
+              "La garantie assurance des biens transportés",
+              "La garantie des véhicules professionnels"
+            ]
+          },
+          {
+            title: "Les flottes de véhicules",
+            mainTitle: "5. La garantie aux véhicules professionnels",
+            subTitle: "",
+            bandTitle: "Les flottes de véhicules",
+            paragraphs: [
+              { text: "Les entreprises qui ont plusieurs véhicules doivent souscrire une police d'assurance qui couvre tout leur parc automobile." },
+              { text: "En principe, dès qu'un parc comporte quatre ou cinq véhicules, il est possible de souscrire un contrat d'assurance flotte." }
+            ],
+            returnButton: true
+          }
+        ]
+      },
+      {
+        id: "ch7",
+        title: "La tarification",
+        slides: [
+          {
+            title: "Objectifs",
+            mainTitle: "Objectifs",
+            subTitle: "",
+            bandTitle: "La tarification",
+            paragraphs: [
+              { text: "Dans ce chapitre, nous examinerons les principaux critères de tarification de l'assurance automobile." }
+            ],
+            bullets: [
+              "La tarification de la garantie responsabilité civile pour les mono-véhicules",
+              "La tarification des garanties facultatives pour les mono-véhicules",
+              "La tarification pour les flottes automobiles",
+              "Le calcul de la prime"
+            ]
+          },
+          {
+            title: "Le calcul de la prime",
+            mainTitle: "4. Le calcul de la prime",
+            subTitle: "",
+            bandTitle: "Formules de tarification",
+            blocks: [
+              { type: "paragraph", text: "La tarification se présente comme une combinaison de la prime pure, des chargements, des frais accessoires et des taxes." },
+              {
+                type: "formula",
+                lines: [
+                  { label: "Prime totale", value: "Prime nette + Frais accessoires + Taxes" },
+                  { label: "Prime nette", value: "Prime pure + Chargements" },
+                  { label: "Prime pure", value: "Taux de prime x Capitaux" }
+                ]
+              },
+              {
+                type: "diagram",
+                title: "Composition de la prime",
+                nodes: ["Prime pure", "Chargements", "Frais accessoires", "Taxes"]
+              }
+            ],
+            returnButton: true
+          },
+          {
+            title: "Résumé",
+            mainTitle: "Résumé",
+            subTitle: "",
+            bandTitle: "Critères de tarification",
+            paragraphs: [
+              { text: "La tarification de la responsabilité civile des mono-véhicules est établie à partir des critères liés au véhicule et au conducteur." },
+              { text: "Les critères de tarification des flottes automobiles sont liés à la nature de l'entreprise, aux caractéristiques du parc et à la sinistralité des années précédentes." },
+              { text: "Le système bonus-malus vise à responsabiliser l'assuré et à réduire les accidents." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      account: null,
+      user: null,
+      verified: false,
+      online: true,
+      activeChapter: 0,
+      activeSlide: 0,
+      chapterScores: {},
+      finalQuiz: null,
+      paid: false,
+      quizMode: "chapter"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const views = ["authView", "pendingView", "dashboardView", "lessonView", "quizView", "certificateView"];
+
+    function show(viewId) {
+      views.forEach((id) => $(id).classList.toggle("active", id === viewId));
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      $("audioPanel").classList.remove("open");
+      renderBadges();
+    }
+
+    function showLoginMode() {
+      $("showLogin").classList.add("active");
+      $("showRegister").classList.remove("active");
+      $("loginForm").classList.remove("hidden");
+      $("registerForm").classList.add("hidden");
+      $("loginPassword").value = "";
+      show("authView");
+    }
+
+    function logout() {
+      state.user = null;
+      state.activeChapter = 0;
+      state.activeSlide = 0;
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      showLoginMode();
+    }
+
+    function renderBadges() {
+      $("connectionBadge").textContent = state.online ? "● En ligne" : "○ Hors ligne";
+      $("connectionBadge").style.background = state.online ? "rgba(39,164,95,.25)" : "rgba(196,61,61,.25)";
+      $("userBadge").textContent = state.user ? `${state.user.firstNames} ${state.user.lastName}` : "Session démo";
+    }
+
+    function weightedScore() {
+      const scores = Object.values(state.chapterScores);
+      const chapterAvg = scores.length ? scores.reduce((a, b) => a + b, 0) / chapters.length : 0;
+      const finalScore = state.finalQuiz || 0;
+      return {
+        chapterAvg,
+        finalScore,
+        weighted: chapterAvg * 0.4 + finalScore * 0.6
+      };
+    }
+
+    function renderDashboard(message = "") {
+      const list = $("chapterList");
+      list.innerHTML = "";
+      chapters.forEach((chapter, index) => {
+        const row = document.createElement("div");
+        row.className = "chapter-row";
+        const score = state.chapterScores[chapter.id];
+        row.innerHTML = `
+          <div class="chapter-index">${index + 1}</div>
+          <div>
+            <h3>${chapter.title}</h3>
+            <p>${chapter.slides.length} slide(s) - Quiz ${score == null ? "non fait" : score + "/100"}</p>
+          </div>
+          <button class="secondary" data-open="${index}">Ouvrir</button>
+          <button class="primary" data-quiz="${index}">Quiz</button>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll("[data-open]").forEach((button) => {
+        button.addEventListener("click", () => openLesson(Number(button.dataset.open)));
+      });
+      list.querySelectorAll("[data-quiz]").forEach((button) => {
+        button.addEventListener("click", () => startQuiz("chapter", Number(button.dataset.quiz)));
+      });
+
+      const score = weightedScore();
+      $("chapterAverage").textContent = `${Math.round(score.chapterAvg)}/100`;
+      $("finalScore").textContent = state.finalQuiz == null ? "Non fait" : `${state.finalQuiz}/100`;
+      $("weightedScore").textContent = `${score.weighted.toFixed(1)}/100`;
+      $("dashNotice").textContent = message || "Les cours restent disponibles même si la connexion est désactivée.";
+      renderBadges();
+      show("dashboardView");
+    }
+
+    function openLesson(chapterIndex) {
+      state.activeChapter = chapterIndex;
+      state.activeSlide = 0;
+      renderLesson();
+      show("lessonView");
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function slideAudioText(slide) {
+      const parts = [];
+      if (slide.mainTitle) parts.push(slide.mainTitle);
+      if (slide.subTitle) parts.push(slide.subTitle);
+      if (slide.bandTitle) parts.push(slide.bandTitle);
+      (slide.paragraphs || []).forEach((item) => parts.push(item.text));
+      (slide.bullets || []).forEach((item) => parts.push(item));
+      (slide.blocks || []).forEach((block) => parts.push(blockToText(block)));
+      return parts.join(". ");
+    }
+
+    function blockToText(block) {
+      if (!block) return "";
+      if (block.text) return block.text;
+      if (block.items) return block.items.join(". ");
+      if (block.lines) return block.lines.map((line) => `${line.label || ""} ${line.value || line}`).join(". ");
+      if (block.steps) return block.steps.join(". ");
+      if (block.nodes) return block.nodes.join(". ");
+      if (block.rows) return [
+        block.caption,
+        ...(block.columns || []),
+        ...block.rows.flat()
+      ].filter(Boolean).join(". ");
+      return "";
+    }
+
+    function renderBlock(block) {
+      const type = block.type || "paragraph";
+      if (type === "paragraph" || type === "strong_paragraph") {
+        const className = block.strong || type === "strong_paragraph" ? "strong" : "";
+        return `<p class="${className}">${escapeHtml(block.text)}</p>`;
+      }
+      if (type === "bullet_list") {
+        return `<ul>${(block.items || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+      }
+      if (type === "table") {
+        const caption = block.caption ? `<caption>${escapeHtml(block.caption)}</caption>` : "";
+        const header = (block.columns || []).length
+          ? `<thead><tr>${block.columns.map((item) => `<th>${escapeHtml(item)}</th>`).join("")}</tr></thead>`
+          : "";
+        const body = `<tbody>${(block.rows || []).map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+        return `<table class="content-table">${caption}${header}${body}</table>`;
+      }
+      if (type === "formula") {
+        const lines = (block.lines || []).map((line) => {
+          const label = typeof line === "string" ? "" : line.label;
+          const value = typeof line === "string" ? line : line.value;
+          return `<div class="formula-line">${label ? `<strong>${escapeHtml(label)}</strong>` : ""}<span>${escapeHtml(value)}</span></div>`;
+        }).join("");
+        return `<div class="formula-box">${lines}</div>`;
+      }
+      if (type === "flowchart" || type === "timeline") {
+        return `<div class="flow-steps">${(block.steps || []).map((step) => `<div class="flow-step">${escapeHtml(step)}</div>`).join("")}</div>`;
+      }
+      if (type === "diagram") {
+        return `<div class="diagram-box">${block.title ? `<strong>${escapeHtml(block.title)}</strong>` : ""}<div class="diagram-nodes">${(block.nodes || []).map((node) => `<div class="diagram-node">${escapeHtml(node)}</div>`).join("")}</div></div>`;
+      }
+      if (type === "callout" || type === "legal_reference" || type === "summary") {
+        return `<div class="callout-box">${block.label ? `<strong>${escapeHtml(block.label)}</strong>` : ""}${escapeHtml(block.text)}</div>`;
+      }
+      return `<p>${escapeHtml(block.text || "")}</p>`;
+    }
+
+    function renderDynamicSlide(chapter, slide) {
+      const pageNumber = state.activeSlide + 1;
+      const paragraphs = (slide.paragraphs || [])
+        .map((item) => `<p class="${item.strong ? "strong" : ""}">${escapeHtml(item.text)}</p>`)
+        .join("");
+      const bullets = (slide.bullets || []).length
+        ? `<ul>${slide.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+        : "";
+      const structuredBlocks = (slide.blocks || []).length
+        ? `<div class="slide-blocks">${slide.blocks.map(renderBlock).join("")}</div>`
+        : `${paragraphs}${bullets}`;
+      $("dynamicSlide").innerHTML = `
+        <div class="orange-left"></div>
+        <div class="orange-top"></div>
+        <div class="lesson-title-text">${escapeHtml(chapter.title)}</div>
+        <div class="lesson-title-line"></div>
+        <div class="chapter-badge">Chapitre ${state.activeChapter + 1}</div>
+        <div class="page-ring">${pageNumber}</div>
+        <div class="main-heading">${escapeHtml(slide.mainTitle || slide.title)}</div>
+        <div class="sub-heading">${escapeHtml(slide.subTitle || "")}</div>
+        <div class="section-band">${escapeHtml(slide.bandTitle || slide.title)}</div>
+        <div class="slide-content">${structuredBlocks}</div>
+      `;
+    }
+
+    function renderLesson() {
+      const chapter = chapters[state.activeChapter];
+      const slide = chapter.slides[state.activeSlide];
+      renderDynamicSlide(chapter, slide);
+      $("audioText").textContent = slide.audio || slideAudioText(slide);
+      const select = $("slideSelect");
+      select.innerHTML = "";
+      chapter.slides.forEach((item, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = item.sectionLabel || item.title;
+        option.selected = index === state.activeSlide;
+        select.appendChild(option);
+      });
+    }
+
+    function requireOnline(actionName) {
+      if (state.online) return true;
+      renderDashboard(`Connexion obligatoire pour ${actionName}.`);
+      return false;
+    }
+
+    function startQuiz(mode, chapterIndex = 0) {
+      if (!requireOnline(mode === "final" ? "faire le quiz final" : "faire le quiz de chapitre")) return;
+      state.quizMode = mode;
+      state.activeChapter = chapterIndex;
+      const title = mode === "final" ? "Quiz final du module" : `Quiz chapitre ${chapterIndex + 1}`;
+      $("quizTitle").textContent = title;
+      $("quizSubtitle").textContent = mode === "final"
+        ? "Le quiz final compte pour 60% de la note finale."
+        : "Les quiz de fin de chapitres comptent ensemble pour 40% de la note finale.";
+      renderQuizQuestions(mode);
+      show("quizView");
+    }
+
+    function renderQuizQuestions(mode) {
+      const questions = mode === "final"
+        ? [
+            ["La garantie obligatoire couvre principalement :", ["La responsabilité civile", "Le vol uniquement", "Le paiement de la prime"], 0],
+            ["Le certificat est éligible à partir de :", ["60/100", "80/100", "100/100"], 1],
+            ["Le paiement du certificat numérique est de :", ["10 000 FCFA", "20 000 FCFA", "30 000 FCFA"], 2]
+          ]
+        : [
+            ["La consultation du cours est possible :", ["Hors ligne", "Seulement au siège du CARMA", "Uniquement après paiement"], 0],
+            ["Les quiz nécessitent :", ["Une connexion internet", "Un PDF téléchargé", "Un certificat déjà payé"], 0],
+            ["Le contenu audio lit :", ["Le contenu validé du DOC", "Un résumé libre", "Une publicité"], 0]
+          ];
+      const box = $("quizQuestions");
+      box.innerHTML = "";
+      questions.forEach((question, qIndex) => {
+        const wrap = document.createElement("div");
+        wrap.className = "question";
+        wrap.dataset.answer = String(question[2]);
+        wrap.innerHTML = `
+          <h3>${qIndex + 1}. ${question[0]}</h3>
+          <div class="choices">
+            ${question[1].map((choice, cIndex) => `<button class="choice" data-q="${qIndex}" data-c="${cIndex}">${choice}</button>`).join("")}
+          </div>
+        `;
+        box.appendChild(wrap);
+      });
+      box.querySelectorAll(".choice").forEach((button) => {
+        button.addEventListener("click", () => {
+          const siblings = button.parentElement.querySelectorAll(".choice");
+          siblings.forEach((item) => item.classList.remove("selected"));
+          button.classList.add("selected");
+        });
+      });
+    }
+
+    function submitQuiz() {
+      const questions = [...document.querySelectorAll(".question")];
+      let correct = 0;
+      questions.forEach((question) => {
+        const selected = question.querySelector(".choice.selected");
+        if (selected && selected.dataset.c === question.dataset.answer) correct += 1;
+      });
+      const score = Math.round((correct / questions.length) * 100);
+      if (state.quizMode === "final") {
+        state.finalQuiz = score;
+      } else {
+        state.chapterScores[chapters[state.activeChapter].id] = score;
+      }
+      renderDashboard(`Quiz validé : ${score}/100.`);
+    }
+
+    function openCertificate() {
+      if (!requireOnline("demander le certificat")) return;
+      const score = weightedScore();
+      $("certName").textContent = state.user ? `Apprenant : ${state.user.firstNames} ${state.user.lastName}` : "Apprenant : Session démo";
+      $("certScore").textContent = `Note finale : ${score.weighted.toFixed(1)}/100`;
+      const eligible = score.weighted >= 80;
+      $("payCertificateBtn").disabled = !eligible;
+      $("sendCertificateBtn").disabled = !state.paid;
+      $("certNotice").textContent = eligible
+        ? "Vous êtes éligible. Le certificat numérique est envoyé après paiement confirmé."
+        : "Vous n'êtes pas encore éligible : la note finale doit être au moins 80/100.";
+      show("certificateView");
+    }
+
+    function payCertificate() {
+      if (!requireOnline("payer le certificat")) return;
+      state.paid = true;
+      $("sendCertificateBtn").disabled = false;
+      $("certNotice").textContent = "Paiement simulé confirmé par le backend. Le certificat peut être envoyé par email.";
+    }
+
+    function sendCertificate() {
+      if (!requireOnline("envoyer le certificat")) return;
+      $("certNotice").textContent = "Certificat PDF simulé envoyé à l'adresse email validée.";
+    }
+
+    function speakCurrentSlide(restart = false) {
+      const slide = chapters[state.activeChapter].slides[state.activeSlide];
+      if (!("speechSynthesis" in window)) {
+        $("audioText").textContent = "Audio indisponible pour cette page.";
+        return;
+      }
+      if (restart) window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(slide.audio || slideAudioText(slide));
+      utterance.lang = "fr-FR";
+      utterance.rate = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    $("showRegister").addEventListener("click", () => {
+      $("showRegister").classList.add("active");
+      $("showLogin").classList.remove("active");
+      $("registerForm").classList.remove("hidden");
+      $("loginForm").classList.add("hidden");
+    });
+
+    $("showLogin").addEventListener("click", () => {
+      $("showLogin").classList.add("active");
+      $("showRegister").classList.remove("active");
+      $("loginForm").classList.remove("hidden");
+      $("registerForm").classList.add("hidden");
+    });
+
+    $("registerForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.user = {
+        lastName: $("lastName").value.trim(),
+        firstNames: $("firstNames").value.trim(),
+        email: $("email").value.trim(),
+        passwordHash: `demo-hash:${$("password").value.length}`
+      };
+      state.account = state.user;
+      state.verified = false;
+      $("pendingEmailLine").textContent = `Email de validation envoyé à : ${state.user.email}`;
+      show("pendingView");
+    });
+
+    $("loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!$("loginPassword").value) {
+        return;
+      }
+      if (!state.verified) {
+        $("pendingEmailLine").textContent = "Compte non validé. Veuillez valider votre email avant de suivre les cours.";
+        show("pendingView");
+        return;
+      }
+      state.user = state.account || {
+        lastName: "",
+        firstNames: "Utilisateur",
+        email: $("loginEmail").value.trim()
+      };
+      renderDashboard("Connexion réussie.");
+    });
+
+    $("validateEmailBtn").addEventListener("click", () => {
+      state.verified = true;
+      state.user = state.account || state.user;
+      renderDashboard("Email validé. Les cours sont débloqués.");
+    });
+
+    $("backAuthBtn").addEventListener("click", () => show("authView"));
+    $("onlineToggle").addEventListener("change", (event) => {
+      state.online = event.target.checked;
+      renderDashboard(state.online ? "Connexion rétablie." : "Mode hors ligne : cours accessibles, quiz et certificat bloqués.");
+    });
+    $("logoutBtn").addEventListener("click", logout);
+    $("finalQuizBtn").addEventListener("click", () => startQuiz("final"));
+    $("certificateBtn").addEventListener("click", openCertificate);
+    $("closeLessonBtn").addEventListener("click", () => renderDashboard("Progression locale enregistrée."));
+    $("prevSlideBtn").addEventListener("click", () => {
+      state.activeSlide = Math.max(0, state.activeSlide - 1);
+      renderLesson();
+    });
+    $("nextSlideBtn").addEventListener("click", () => {
+      const count = chapters[state.activeChapter].slides.length;
+      state.activeSlide = Math.min(count - 1, state.activeSlide + 1);
+      renderLesson();
+    });
+    $("slideSelect").addEventListener("change", (event) => {
+      state.activeSlide = Number(event.target.value);
+      renderLesson();
+    });
+    $("helpBtn").addEventListener("click", () => {
+      $("audioPanel").classList.add("open");
+      $("audioText").textContent = "Aide : utilisez le plan, la liste des sections et les flèches pour naviguer dans la leçon.";
+    });
+    $("planBtn").addEventListener("click", () => renderDashboard("Plan du module ouvert depuis la leçon."));
+    $("prevSectionBtn").addEventListener("click", () => {
+      state.activeSlide = 0;
+      renderLesson();
+    });
+    $("nextSectionBtn").addEventListener("click", () => {
+      const count = chapters[state.activeChapter].slides.length;
+      state.activeSlide = count - 1;
+      renderLesson();
+    });
+    $("audioToggle").addEventListener("click", () => $("audioPanel").classList.toggle("open"));
+    $("playAudioBtn").addEventListener("click", () => speakCurrentSlide(false));
+    $("pauseAudioBtn").addEventListener("click", () => window.speechSynthesis && window.speechSynthesis.pause());
+    $("restartAudioBtn").addEventListener("click", () => speakCurrentSlide(true));
+    $("submitQuizBtn").addEventListener("click", submitQuiz);
+    $("cancelQuizBtn").addEventListener("click", () => renderDashboard("Quiz annulé."));
+    $("payCertificateBtn").addEventListener("click", payCertificate);
+    $("sendCertificateBtn").addEventListener("click", sendCertificate);
+    $("backDashboardBtn").addEventListener("click", () => renderDashboard("Retour au tableau de bord."));
+
+    renderBadges();
+  </script>
+</body>
+</html>
